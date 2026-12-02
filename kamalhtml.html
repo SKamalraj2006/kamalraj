@@ -1,0 +1,803 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Smart Trading Journal and Performance Analysis System">
+
+    <title>Smart Trading Journal</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                📈
+            </div>
+
+            <div>
+                <h1>TradeSmart</h1>
+                <span>Trading Journal</span>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav>
+
+            <a href="#dashboard" class="nav-link active">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#add-trade" class="nav-link">
+                ➕
+                <span>Add Trade</span>
+            </a>
+
+            <a href="#history" class="nav-link">
+                📋
+                <span>Trade History</span>
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                📊
+                <span>Analytics</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Trading Tip -->
+
+        <div class="sidebar-bottom">
+
+            <div class="tip-card">
+
+                <strong>💡 Trading Tip</strong>
+
+                <p>
+                    Journal every trade.
+                    Review your process,
+                    not just your profit.
+                </p>
+
+            </div>
+
+
+            <button
+                id="clearAllBtn"
+                class="danger-outline">
+
+                🗑 Clear All Data
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    SMART TRADING JOURNAL
+                </p>
+
+                <h2 id="dashboard">
+                    Performance Dashboard
+                </h2>
+
+                <p class="subtitle">
+                    Track your trades and understand
+                    your trading performance.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="document.getElementById('add-trade').scrollIntoView({behavior:'smooth'})">
+
+                + Add New Trade
+
+            </button>
+
+        </header>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+
+            <!-- Total Trades -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    💼
+                </div>
+
+                <div>
+
+                    <span>
+                        Total Trades
+                    </span>
+
+                    <strong id="totalTrades">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Net Profit Loss -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    💰
+                </div>
+
+                <div>
+
+                    <span>
+                        Net P/L
+                    </span>
+
+                    <strong id="netPL">
+                        $0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Win Rate -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🎯
+                </div>
+
+                <div>
+
+                    <span>
+                        Win Rate
+                    </span>
+
+                    <strong id="winRate">
+                        0%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Profit Factor -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    📊
+                </div>
+
+                <div>
+
+                    <span>
+                        Profit Factor
+                    </span>
+
+                    <strong id="profitFactor">
+                        0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section
+            class="dashboard-grid"
+            id="analytics">
+
+
+            <!-- Performance Chart -->
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>
+                            Performance Curve
+                        </h3>
+
+                        <p>
+                            Cumulative profit / loss
+                        </p>
+
+                    </div>
+
+
+                    <span class="live-badge">
+                        ● LIVE
+                    </span>
+
+                </div>
+
+
+                <canvas
+                    id="performanceChart">
+                </canvas>
+
+            </div>
+
+
+            <!-- Performance Summary -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>
+                            Performance Summary
+                        </h3>
+
+                        <p>
+                            Based on your journal
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-list">
+
+
+                    <div>
+
+                        <span>
+                            Winning Trades
+                        </span>
+
+                        <strong id="winningTrades">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Losing Trades
+                        </span>
+
+                        <strong id="losingTrades">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Average Win
+                        </span>
+
+                        <strong id="avgWin">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Average Loss
+                        </span>
+
+                        <strong id="avgLoss">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Best Trade
+                        </span>
+
+                        <strong id="bestTrade">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Worst Trade
+                        </span>
+
+                        <strong id="worstTrade">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADD TRADE ================= -->
+
+        <section
+            class="panel form-panel"
+            id="add-trade">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Add New Trade
+                    </h3>
+
+                    <p>
+                        Record your setup,
+                        execution and result.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="tradeForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- Date -->
+
+                    <label>
+
+                        Date
+
+                        <input
+                            type="date"
+                            id="tradeDate"
+                            required>
+
+                    </label>
+
+
+                    <!-- Symbol -->
+
+                    <label>
+
+                        Symbol
+
+                        <input
+                            type="text"
+                            id="symbol"
+                            placeholder="e.g. XAUUSD"
+                            required>
+
+                    </label>
+
+
+                    <!-- Direction -->
+
+                    <label>
+
+                        Direction
+
+                        <select
+                            id="direction"
+                            required>
+
+                            <option value="BUY">
+                                BUY
+                            </option>
+
+                            <option value="SELL">
+                                SELL
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- Entry -->
+
+                    <label>
+
+                        Entry Price
+
+                        <input
+                            type="number"
+                            id="entry"
+                            step="any"
+                            placeholder="e.g. 2650.50"
+                            required>
+
+                    </label>
+
+
+                    <!-- Exit -->
+
+                    <label>
+
+                        Exit Price
+
+                        <input
+                            type="number"
+                            id="exit"
+                            step="any"
+                            placeholder="e.g. 2660.50"
+                            required>
+
+                    </label>
+
+
+                    <!-- Quantity -->
+
+                    <label>
+
+                        Quantity / Lot
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            step="any"
+                            min="0"
+                            placeholder="e.g. 1"
+                            required>
+
+                    </label>
+
+
+                    <!-- Stop Loss -->
+
+                    <label>
+
+                        Stop Loss
+
+                        <input
+                            type="number"
+                            id="stopLoss"
+                            step="any"
+                            placeholder="Optional">
+
+                    </label>
+
+
+                    <!-- Take Profit -->
+
+                    <label>
+
+                        Take Profit
+
+                        <input
+                            type="number"
+                            id="takeProfit"
+                            step="any"
+                            placeholder="Optional">
+
+                    </label>
+
+
+                    <!-- Strategy -->
+
+                    <label>
+
+                        Strategy
+
+                        <select id="strategy">
+
+                            <option>
+                                Breakout
+                            </option>
+
+                            <option>
+                                Trend Following
+                            </option>
+
+                            <option>
+                                Support & Resistance
+                            </option>
+
+                            <option>
+                                Order Block
+                            </option>
+
+                            <option>
+                                Liquidity Sweep
+                            </option>
+
+                            <option>
+                                ICT
+                            </option>
+
+                            <option>
+                                Scalping
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- Risk Reward -->
+
+                    <label>
+
+                        Risk / Reward
+
+                        <input
+                            type="text"
+                            id="riskReward"
+                            placeholder="e.g. 1:2">
+
+                    </label>
+
+
+                    <!-- Notes -->
+
+                    <label class="full-width">
+
+                        Notes
+
+                        <textarea
+                            id="notes"
+                            rows="3"
+                            placeholder="Why did you take this trade? What did you learn?">
+                        </textarea>
+
+                    </label>
+
+                </div>
+
+
+                <!-- Form Buttons -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="reset"
+                        class="secondary-btn">
+
+                        Reset
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+
+                        Save Trade
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= TRADE HISTORY ================= -->
+
+        <section
+            class="panel"
+            id="history">
+
+
+            <div class="panel-header history-header">
+
+                <div>
+
+                    <h3>
+                        Trade History
+                    </h3>
+
+                    <p>
+                        Your latest journal entries.
+                    </p>
+
+                </div>
+
+
+                <!-- Filters -->
+
+                <div class="filters">
+
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search symbol...">
+
+
+                    <select id="resultFilter">
+
+                        <option value="ALL">
+                            All Results
+                        </option>
+
+                        <option value="WIN">
+                            Wins
+                        </option>
+
+                        <option value="LOSS">
+                            Losses
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Table -->
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Symbol
+                            </th>
+
+                            <th>
+                                Side
+                            </th>
+
+                            <th>
+                                Entry
+                            </th>
+
+                            <th>
+                                Exit
+                            </th>
+
+                            <th>
+                                Strategy
+                            </th>
+
+                            <th>
+                                P/L
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tradeTableBody">
+
+                        <tr class="empty-row">
+
+                            <td colspan="8">
+
+                                No trades yet.
+                                Add your first trade above.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <span>
+                TradeSmart • Smart Trading Journal
+            </span>
+
+            <span>
+                Data is stored locally in your browser.
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
+```

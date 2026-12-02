@@ -1,0 +1,1139 @@
+```css
+/* =========================================================
+   SMART TRADING JOURNAL
+   style.css
+   ========================================================= */
+
+/* ---------- GLOBAL ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #f4f7fb;
+    --card: #ffffff;
+    --dark: #101828;
+    --text: #172033;
+    --muted: #748096;
+    --border: #e7ebf2;
+
+    --primary: #635bff;
+    --secondary: #7c3aed;
+
+    --green: #16a34a;
+    --red: #dc2626;
+    --blue: #2563eb;
+    --orange: #f59e0b;
+
+    --shadow:
+        0 12px 35px rgba(24, 39, 75, 0.07);
+
+    --radius: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+
+/* ---------- FORM ELEMENTS ---------- */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   MAIN APPLICATION
+   ========================================================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    width: 250px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0f172a 0%,
+            #111827 50%,
+            #0b1220 100%
+        );
+
+    color: white;
+
+    padding: 24px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    z-index: 100;
+}
+
+
+/* ---------- BRAND ---------- */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding:
+        8px
+        10px
+        30px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 13px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 21px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #635bff,
+            #a855f7
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(99, 91, 255, 0.35);
+}
+
+.brand h1 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.brand span {
+    font-size: 11px;
+    color: #9aa5b8;
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+.sidebar nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-link {
+    color: #aeb8ca;
+
+    text-decoration: none;
+
+    padding: 13px 14px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.nav-link:hover {
+    background: #1d2840;
+    color: white;
+
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background:
+        linear-gradient(
+            135deg,
+            #28275a,
+            #272244
+        );
+
+    color: white;
+
+    box-shadow:
+        inset 3px 0 0 #7c3aed;
+}
+
+
+/* ---------- SIDEBAR BOTTOM ---------- */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+
+/* ---------- TRADING TIP ---------- */
+
+.tip-card {
+    background: #17223a;
+
+    border: 1px solid #293650;
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    margin-bottom: 12px;
+}
+
+.tip-card strong {
+    font-size: 12px;
+}
+
+.tip-card p {
+    font-size: 11px;
+
+    color: #9eabc0;
+
+    line-height: 1.6;
+
+    margin-top: 7px;
+}
+
+
+/* ---------- CLEAR BUTTON ---------- */
+
+.danger-outline {
+    width: 100%;
+
+    background: transparent;
+
+    color: #ff8c8c;
+
+    border: 1px solid #63333b;
+
+    border-radius: 9px;
+
+    padding: 10px;
+
+    font-size: 11px;
+
+    transition: 0.25s;
+}
+
+.danger-outline:hover {
+    background: #3a1d25;
+    border-color: #e35d6a;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+
+    padding: 32px 38px;
+}
+
+
+/* =========================================================
+   TOP HEADER
+   ========================================================= */
+
+.topbar {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    font-size: 10px;
+
+    font-weight: 800;
+
+    color: var(--primary);
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 6px;
+}
+
+.topbar h2 {
+    font-size: 27px;
+
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 11px 17px;
+
+    font-weight: 700;
+
+    font-size: 12px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.primary-btn {
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color: white;
+
+    box-shadow:
+        0 7px 18px
+        rgba(99, 91, 255, 0.25);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(99, 91, 255, 0.35);
+}
+
+.secondary-btn {
+    background: #eef1f6;
+
+    color: #526079;
+}
+
+.secondary-btn:hover {
+    background: #e2e7ef;
+}
+
+
+/* =========================================================
+   STATISTICS CARDS
+   ========================================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    padding: 19px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 40px
+        rgba(24, 39, 75, 0.11);
+}
+
+.stat-card span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-bottom: 7px;
+}
+
+.stat-card strong {
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+
+/* ---------- STAT ICONS ---------- */
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 11px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 19px;
+}
+
+.blue {
+    background: #e8efff;
+}
+
+.green {
+    background: #e8f8ef;
+}
+
+.purple {
+    background: #f1eaff;
+}
+
+.orange {
+    background: #fff3dc;
+}
+
+
+/* =========================================================
+   DASHBOARD GRID
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.65fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.panel {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    padding: 21px;
+
+    margin-bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 17px;
+}
+
+.panel-header h3 {
+    font-size: 15px;
+
+    font-weight: 800;
+}
+
+.panel-header p {
+    font-size: 11px;
+
+    color: var(--muted);
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   PERFORMANCE CHART
+   ========================================================= */
+
+.chart-panel {
+    min-height: 360px;
+}
+
+#performanceChart {
+    width: 100%;
+
+    height: 260px;
+
+    display: block;
+}
+
+
+/* ---------- LIVE BADGE ---------- */
+
+.live-badge {
+    font-size: 9px;
+
+    color: var(--green);
+
+    font-weight: 800;
+
+    background: #eaf9f0;
+
+    padding: 6px 8px;
+
+    border-radius: 20px;
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================================
+   PERFORMANCE SUMMARY
+   ========================================================= */
+
+.summary-list {
+    display: grid;
+}
+
+.summary-list div {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 13px 2px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-size: 12px;
+}
+
+.summary-list div:last-child {
+    border-bottom: none;
+}
+
+.summary-list span {
+    color: var(--muted);
+}
+
+.summary-list strong {
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   TRADE FORM
+   ========================================================= */
+
+.form-panel {
+    scroll-margin-top: 25px;
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+
+/* ---------- LABEL ---------- */
+
+label {
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #4d5b73;
+
+    display: grid;
+
+    gap: 7px;
+}
+
+
+/* ---------- INPUTS ---------- */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    border: 1px solid #dfe4ec;
+
+    background: #fbfcfe;
+
+    border-radius: 8px;
+
+    padding: 11px;
+
+    color: var(--text);
+
+    outline: none;
+
+    font-size: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(99, 91, 255, 0.08);
+}
+
+textarea {
+    resize: vertical;
+
+    min-height: 90px;
+}
+
+
+/* ---------- FULL WIDTH ---------- */
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ---------- FORM ACTIONS ---------- */
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    margin-top: 17px;
+}
+
+
+/* =========================================================
+   TRADE HISTORY
+   ========================================================= */
+
+.history-header {
+    align-items: flex-end;
+}
+
+
+/* ---------- FILTERS ---------- */
+
+.filters {
+    display: flex;
+
+    gap: 8px;
+}
+
+.filters input {
+    width: 170px;
+}
+
+.filters select {
+    width: 125px;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.table-wrap {
+    overflow-x: auto;
+
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 820px;
+}
+
+thead {
+    background: #fafbfe;
+}
+
+th {
+    text-align: left;
+
+    font-size: 10px;
+
+    color: #8994a8;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    padding: 12px 11px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+td {
+    font-size: 11px;
+
+    padding: 13px 11px;
+
+    border-bottom:
+        1px solid #f0f2f6;
+}
+
+tbody tr {
+    transition:
+        background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+
+/* =========================================================
+   BUY / SELL
+   ========================================================= */
+
+.side {
+    font-weight: 800;
+}
+
+.buy {
+    color: var(--green);
+}
+
+.sell {
+    color: #dc5a5a;
+}
+
+
+/* =========================================================
+   PROFIT / LOSS
+   ========================================================= */
+
+.profit {
+    color: var(--green);
+
+    font-weight: 800;
+}
+
+.loss {
+    color: var(--red);
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+   ========================================================= */
+
+.delete-btn {
+    border: none;
+
+    background: #fff0f0;
+
+    color: var(--red);
+
+    border-radius: 7px;
+
+    padding: 6px 9px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #ffe0e0;
+
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   EMPTY TABLE
+   ========================================================= */
+
+.empty-row td {
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 40px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #99a3b5;
+
+    font-size: 10px;
+
+    padding:
+        4px
+        4px
+        25px;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eef1f6;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c4cad6;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9da6b7;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        position: static;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 15px;
+    }
+
+    .app {
+        display: block;
+    }
+
+    .sidebar nav {
+        display: flex;
+
+        overflow-x: auto;
+
+        padding-bottom: 5px;
+    }
+
+    .nav-link {
+        white-space: nowrap;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding:
+            22px
+            15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .topbar .primary-btn {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .history-header {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .filters {
+        width: 100%;
+
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    footer {
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h2 {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .brand {
+        padding-bottom: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   DARK EFFECTS / EXTRA UI
+   ========================================================= */
+
+.stat-card strong,
+.summary-list strong {
+    letter-spacing: -0.3px;
+}
+
+::selection {
+    background: #635bff;
+    color: white;
+}
+
+
+/* =========================================================
+   INPUT PLACEHOLDER
+   ========================================================= */
+
+input::placeholder,
+textarea::placeholder {
+    color: #a4adbc;
+}
+
+
+/* =========================================================
+   DATE INPUT
+   ========================================================= */
+
+input[type="date"] {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+select {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+.panel,
+.stat-card {
+    animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+```
